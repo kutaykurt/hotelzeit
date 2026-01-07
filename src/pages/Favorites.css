@@ -1,0 +1,42 @@
+.favorites-page {
+    padding-top: 40px;
+    min-height: 60vh;
+}
+
+.favorites-header {
+    margin-bottom: 40px;
+}
+
+.favorites-header h2 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.favorites-header p {
+    color: var(--text-muted);
+}
+
+.empty-favorites {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    opacity: 0.3;
+}
+
+.browse-btn {
+    background-color: var(--primary);
+    color: white;
+    padding: 12px 30px;
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    margin-top: 10px;
+}
