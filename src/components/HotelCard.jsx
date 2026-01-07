@@ -11,15 +11,22 @@ const HotelCard = ({ hotel }) => {
     const isFavorite = favorites.some((item) => item.id === hotel.id);
 
     const handleFavoriteClick = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
         dispatch(toggleFavorite(hotel));
     };
 
     return (
-        <Link to={`/hotel/${hotel.id}`} className="hotel-card">
+        <div className="hotel-card">
             <div className="hotel-image-container">
-                <img src={hotel.image} alt={hotel.name} className="hotel-image" />
+                <Link to={`/hotel/${hotel.id}`}>
+                    <img
+                        src={hotel.image}
+                        alt={hotel.name}
+                        className="hotel-image"
+                        onError={(e) => {
+                            e.target.src = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80';
+                        }}
+                    />
+                </Link>
                 <button
                     className={`favorite-btn ${isFavorite ? 'active' : ''}`}
                     onClick={handleFavoriteClick}
@@ -34,7 +41,9 @@ const HotelCard = ({ hotel }) => {
 
             <div className="hotel-info">
                 <div className="hotel-header">
-                    <h3 className="hotel-name">{hotel.name}</h3>
+                    <Link to={`/hotel/${hotel.id}`} style={{ textDecoration: 'none' }}>
+                        <h3 className="hotel-name">{hotel.name}</h3>
+                    </Link>
                     <div className="hotel-rating">
                         <Star size={16} fill="var(--star)" color="var(--star)" />
                         <span>{hotel.stars}.0</span>
@@ -56,10 +65,12 @@ const HotelCard = ({ hotel }) => {
                             <span key={idx} className="amenity-tag">{amenity}</span>
                         ))}
                     </div>
-                    <button className="view-details-btn">Details</button>
+                    <Link to={`/hotel/${hotel.id}`} className="view-details-btn" style={{ textDecoration: 'none' }}>
+                        Details
+                    </Link>
                 </div>
             </div>
-        </Link>
+        </div>
     );
 };
 
